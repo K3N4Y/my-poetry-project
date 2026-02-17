@@ -1,4 +1,4 @@
-from my_poetry_project.enums import Severity
+from my_poetry_project.app.models.enums import Severity
 from sqlalchemy import Enum
 from sqlalchemy import Boolean
 from sqlalchemy.orm import relationship
@@ -9,12 +9,12 @@ from sqlalchemy import Column, String, Float, DateTime
 class User(BaseModel):
     __tablename__ = "users"
 
-    email = Column(String, unique=True, nullable=False)
-    password = Column(String, nullable=False)
-    full_name = Column(String, nullable=False)
-    document_number = Column(String, unique=True, nullable=False)
-    risk_score = Column(Float, nullable=False)
-    trust_level = Column(Enum(Severity, name="Severity"), nullable=False)
+    email = Column(String(255), unique=True, nullable=False, index=True)
+    password = Column(String(255), nullable=False)
+    full_name = Column(String(255), nullable=False)
+    document_number = Column(String(50), unique=True, nullable=False)
+    risk_score = Column(Float, nullable=False, default=0.0)
+    trust_level = Column(Enum(Severity, name="Severity"), nullable=False, default=Severity.LOW)
     is_active = Column(Boolean, default=True)
     
     user_roles = relationship(
